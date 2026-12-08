@@ -1,0 +1,605 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meme's Birthday Wishlist ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+:root {
+  --pink: #ed8eae;
+  --dark: #8e4162;
+  --light: #fff3f7;
+  --white: #ffffff;
+  --text: #633d4d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: linear-gradient(140deg,#fff0f5,#ffe0eb,#fff8fa);
+  min-height: 100vh;
+}
+
+button, input, textarea, select { font: inherit; }
+
+button { cursor: pointer; }
+
+header {
+  padding: 22px;
+  text-align: center;
+  font-family: 'Playfair Display',serif;
+  font-size: 21px;
+  color: var(--dark);
+}
+
+header span { color: #e67da3; }
+
+.container {
+  width: min(680px,92%);
+  margin: 12px auto 60px;
+}
+
+.card {
+  background: rgba(255,255,255,.94);
+  border: 1px solid #f8d4e1;
+  border-radius: 25px;
+  padding: 35px;
+  box-shadow: 0 12px 40px rgba(167,80,116,.09);
+  animation: appear .5s ease;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(12px)}
+  to {opacity:1; transform:translateY(0)}
+}
+
+h1,h2,h3 {
+  font-family: 'Playfair Display',serif;
+  color: var(--dark);
+}
+
+h1 { font-size: clamp(34px,7vw,49px); line-height:1.15; }
+h2 { font-size: 30px; }
+p { line-height:1.7; }
+
+.heart {
+  font-size: 43px;
+  margin: 5px 0;
+  animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+  50% { transform:scale(1.15); }
+}
+
+.subtitle {
+  color:#a36c80;
+  font-size:14px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.btn {
+  background: linear-gradient(110deg,#ec8cad,#d96d99);
+  color:white;
+  border:0;
+  border-radius:30px;
+  padding:15px 27px;
+  font-weight:700;
+  box-shadow:0 6px 15px #e9a2bb66;
+  transition:.2s;
+}
+
+.btn:hover { transform:translateY(-2px); }
+
+.btn.secondary {
+  background:#fff0f5;
+  color:var(--dark);
+  box-shadow:none;
+  border:1px solid #f2cede;
+}
+
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:25px;
+}
+
+.center { text-align:center; }
+
+.progress {
+  height:7px;
+  background:#f9e2eb;
+  border-radius:10px;
+  margin:0 0 25px;
+  overflow:hidden;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:#e784a8;
+  transition:.4s;
+}
+
+.step-label {
+  text-align:right;
+  font-size:12px;
+  color:#b17a90;
+  margin-bottom:9px;
+}
+
+.question {
+  background:#fff5f8;
+  border:1px solid #f6d9e4;
+  padding:17px;
+  border-radius:16px;
+  margin:15px 0;
+}
+
+label {
+  display:block;
+  font-weight:600;
+  margin-bottom:9px;
+  font-size:14px;
+}
+
+input, textarea, select {
+  width:100%;
+  border:1px solid #edcfdb;
+  border-radius:12px;
+  padding:13px;
+  background:white;
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,textarea:focus,select:focus {
+  border-color:#e88baa;
+  box-shadow:0 0 0 3px #fce5ed;
+}
+
+textarea { resize:vertical; min-height:85px; }
+
+.field { margin-bottom:17px; }
+
+.gift {
+  border:1px solid #f2d6e1;
+  border-radius:17px;
+  padding:15px;
+  margin:13px 0;
+  display:flex;
+  gap:15px;
+  align-items:center;
+  background:#fffafd;
+}
+
+.gift img {
+  width:90px;
+  height:90px;
+  object-fit:cover;
+  border-radius:12px;
+  background:#fff0f5;
+}
+
+.gift-info { flex:1; min-width:0; }
+.gift-info strong { color:var(--dark); }
+.gift-info p { font-size:13px; margin:5px 0; overflow-wrap:anywhere; }
+.remove {
+  border:0;
+  background:#fff0f4;
+  color:#b64f76;
+  border-radius:10px;
+  padding:9px;
+}
+
+.badge {
+  font-size:11px;
+  border-radius:20px;
+  padding:5px 9px;
+  background:#ffe7ef;
+  display:inline-block;
+  margin-top:5px;
+}
+
+.countdown {
+  color:#b85c80;
+  font-weight:700;
+  margin:18px 0;
+}
+
+.hidden { display:none !important; }
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:#ad7b8e;
+  font-size:13px;
+}
+
+@media(max-width:480px) {
+  .card { padding:23px 18px; }
+  .gift { gap:10px; }
+  .gift img { width:68px;height:68px; }
+  h2 {font-size:26px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>Made with <span>♥</span> just for Meme</header>
+
+<main class="container">
+
+<!-- WELCOME -->
+<section class="card center" id="welcome">
+  <div class="heart">🎀</div>
+  <p class="subtitle">A little birthday adventure</p>
+  <h1>Hey, Birthday Girl!</h1>
+  <p>
+    Someone special has a birthday coming up...
+    and I need a little help from the birthday girl herself.
+  </p>
+  <p>
+    I've prepared a little game for you. Your mission?
+    Tell me all the things your heart desires. 🥰
+  </p>
+  <div class="countdown" id="countdown"></div>
+  <button class="btn" onclick="startGame()">Let's Play, Meme! ❤️</button>
+</section>
+
+<!-- QUIZ -->
+<section class="card hidden" id="quiz">
+  <div class="step-label" id="stepLabel">Question 1 of 3</div>
+  <div class="progress"><div class="progress-bar" id="progress"></div></div>
+
+  <h2 id="questionTitle">Let's get to know your birthday wishes!</h2>
+  <p id="questionDescription">Be honest. There are no wrong answers. 😂</p>
+
+  <div class="field">
+    <label id="questionLabel" for="answer">What is something you've been wanting lately?</label>
+    <textarea id="answer" placeholder="Tell me everything..."></textarea>
+  </div>
+
+  <div class="buttons">
+    <button class="btn" onclick="nextQuestion()">Next ❤️</button>
+  </div>
+</section>
+
+<!-- WISHLIST -->
+<section class="card hidden" id="wishlist">
+  <div class="center">
+    <div class="heart">🛍️</div>
+    <p class="subtitle">The important part!</p>
+    <h2>Meme's Birthday Wishlist</h2>
+    <p>Now tell me what you'd love to unwrap on your special day!</p>
+  </div>
+
+  <div class="question">
+    <h3>Add your dream gift 🎁</h3>
+
+    <div class="field">
+      <label for="giftName">What is the item?</label>
+      <input id="giftName" placeholder="e.g. A beautiful handbag">
+    </div>
+
+    <div class="field">
+      <label for="giftImage">Picture URL (optional)</label>
+      <input id="giftImage" placeholder="Paste a picture link">
+    </div>
+
+    <div class="field">
+      <label for="giftPrice">Estimated price (optional)</label>
+      <input id="giftPrice" placeholder="e.g. $50">
+    </div>
+
+    <div class="field">
+      <label for="giftLink">Where can I find it? (optional)</label>
+      <input id="giftLink" placeholder="Paste a shopping link">
+    </div>
+
+    <div class="field">
+      <label for="giftPriority">How badly do you want it?</label>
+      <select id="giftPriority">
+        <option value="Must Have ❤️">Must Have ❤️</option>
+        <option value="Really Want 🥰">Really Want 🥰</option>
+        <option value="Just Because 😂">Just Because 😂</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="addGift()">+ Add to my wishlist</button>
+  </div>
+
+  <h3>Your gifts so far 💕</h3>
+  <div id="giftList">
+    <p class="center" style="color:#b58a9b">Your wishlist is waiting for its first gift...</p>
+  </div>
+
+  <div class="field">
+    <label for="extraWish">Anything else you'd like me to know?</label>
+    <textarea id="extraWish" placeholder="Surprise me with something else..."></textarea>
+  </div>
+
+  <div class="buttons">
+    <button class="btn secondary" onclick="backToQuiz()">Back</button>
+    <button class="btn" onclick="finishWishlist()">I'm finished! ❤️</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="card center hidden" id="final">
+  <div class="heart">💗</div>
+  <p class="subtitle">Mission accomplished</p>
+  <h1>You're Amazing, Meme!</h1>
+  <p>Your birthday wishlist is ready to be sent!</p>
+
+  <div class="question">
+    <h3>A little message from me...</h3>
+    <p>
+      I may not be able to read your mind (although I try 😂),
+      but I hope I can make your birthday as special as you are.
+    </p>
+    <p>
+      You deserve beautiful things, lovely moments and all the
+      happiness in the world.
+    </p>
+    <h3>Happy almost birthday, my love! ❤️</h3>
+    <p>With love, always. 💕</p>
+  </div>
+
+  <div id="submissionStatus" style="margin:15px 0"></div>
+
+  <button class="btn" id="submitButton" onclick="submitWishlist()">
+    Send my wishlist 💌
+  </button>
+</section>
+
+</main>
+
+<footer>
+  Made with love, just for Meme. 🎀
+</footer>
+
+<script>
+
+// =======================================
+// CONFIGURATION
+// =======================================
+
+// Add your Google Apps Script Web App URL here
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwtMSvmruAmz0qFHVy7JJdrG15WpHVbc0tMw-7obac2rAIe5nX3Tx8cOBuNOp2eQrkE/exec";
+
+// Birthday date
+const birthday = new Date("2027-01-05T00:00:00");
+
+let gifts = [];
+let answers = {};
+let currentQuestion = 0;
+
+const questions = [
+  {
+    title: "Let's talk about your dream gifts! 🎁",
+    description: "No judgement here. 😂",
+    label: "What is something you've been wanting for a long time?"
+  },
+  {
+    title: "Let's make your birthday special! 💕",
+    description: "Help me understand what makes you happiest.",
+    label: "What would your perfect birthday look like?"
+  },
+  {
+    title: "One last question! 🥰",
+    description: "This will help me plan something lovely.",
+    label: "Would you prefer something romantic, practical, fashionable, or an experience? Tell me more."
+  }
+];
+
+// Countdown
+function updateCountdown() {
+  const now = new Date();
+  const diff = birthday - now;
+  const el = document.getElementById("countdown");
+
+  if (diff <= 0) {
+    el.textContent = "It's your birthday! Happy birthday! 🎂";
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+
+  el.textContent = `${days} days and ${hours} hours until your birthday! 🎂`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+function show(id) {
+  document.querySelectorAll("main section").forEach(s => {
+    s.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startGame() {
+  show("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[currentQuestion];
+
+  document.getElementById("questionTitle").textContent = q.title;
+  document.getElementById("questionDescription").textContent = q.description;
+  document.getElementById("questionLabel").textContent = q.label;
+  document.getElementById("answer").value = answers[currentQuestion] || "";
+
+  document.getElementById("stepLabel").textContent =
+    `Question ${currentQuestion+1} of ${questions.length}`;
+
+  document.getElementById("progress").style.width =
+    `${((currentQuestion+1)/questions.length)*100}%`;
+}
+
+function nextQuestion() {
+  const answer = document.getElementById("answer").value.trim();
+
+  if (!answer) {
+    alert("Come on Meme! I need an answer. 😂❤️");
+    return;
+  }
+
+  answers[currentQuestion] = answer;
+
+  if (currentQuestion < questions.length-1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    show("wishlist");
+  }
+}
+
+function backToQuiz() {
+  currentQuestion = questions.length-1;
+  show("quiz");
+  renderQuestion();
+}
+
+function addGift() {
+  const name = document.getElementById("giftName").value.trim();
+
+  if (!name) {
+    alert("Please tell me what gift you'd like!");
+    return;
+  }
+
+  gifts.push({
+    name,
+    image: document.getElementById("giftImage").value.trim(),
+    price: document.getElementById("giftPrice").value.trim(),
+    link: document.getElementById("giftLink").value.trim(),
+    priority: document.getElementById("giftPriority").value
+  });
+
+  ["giftName","giftImage","giftPrice","giftLink"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  renderGifts();
+}
+
+function renderGifts() {
+  const list = document.getElementById("giftList");
+  list.innerHTML = "";
+
+  gifts.forEach((gift,index) => {
+    const item = document.createElement("div");
+    item.className = "gift";
+
+    const img = document.createElement("img");
+    img.src = gift.image || "https://placehold.co/100x100/fff0f5/b85c80?text=Gift";
+    img.alt = gift.name;
+    img.onerror = () => {
+      img.src = "https://placehold.co/100x100/fff0f5/b85c80?text=Gift";
+    };
+
+    const info = document.createElement("div");
+    info.className = "gift-info";
+
+    const title = document.createElement("strong");
+    title.textContent = gift.name;
+
+    const details = document.createElement("p");
+    details.textContent = [
+      gift.price ? "Price: "+gift.price : "",
+      gift.link ? "Shopping link: "+gift.link : ""
+    ].filter(Boolean).join(" | ");
+
+    const priority = document.createElement("span");
+    priority.className = "badge";
+    priority.textContent = gift.priority;
+
+    info.append(title,details,priority);
+
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.textContent = "✕";
+    remove.setAttribute("aria-label","Remove gift");
+    remove.onclick = () => {
+      gifts.splice(index,1);
+      renderGifts();
+    };
+
+    item.append(img,info,remove);
+    list.appendChild(item);
+  });
+
+  if (!gifts.length) {
+    list.innerHTML = '<p class="center">Your wishlist is waiting for its first gift...</p>';
+  }
+}
+
+function finishWishlist() {
+  if (!gifts.length) {
+    alert("Add at least one gift before finishing! 🎁");
+    return;
+  }
+
+  show("final");
+}
+
+async function submitWishlist() {
+  if (!GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
+    alert("The online submission system still needs to be connected. Please contact the website owner.");
+    return;
+  }
+
+  const button = document.getElementById("submitButton");
+  const status = document.getElementById("submissionStatus");
+
+  const payload = {
+    name: "Meme",
+    birthday: "5 January 2027",
+    answers,
+    gifts,
+    extraWish: document.getElementById("extraWish").value,
+    submittedAt: new Date().toISOString()
+  };
+
+  button.disabled = true;
+  button.textContent = "Sending your wishes... 💗";
+
+  try {
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    status.textContent = "Your wishlist has been submitted! Thank you, Meme! ❤️";
+    button.textContent = "Wishlist submitted 💌";
+
+  } catch (error) {
+    status.textContent = "Something went wrong. Please try again.";
+    button.disabled = false;
+    button.textContent = "Send my wishlist 💌";
+  }
+}
+
+</script>
+</body>
+</html>
